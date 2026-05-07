@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuấn Anh | Digital Marketer & AI Content Creator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #f3f0ea;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #ebe6e1;
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --accent: #8b5a2b;
+            --accent-hover: #5c4033;
+            --border: rgba(0, 0, 0, 0.12);
+            --font-stack: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-stack);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            zoom: 1.5;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(243, 240, 234, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+        }
+
+        nav .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        nav nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.2s ease;
+        }
+
+        nav nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 6rem 2rem 6rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            justify-content: space-between;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-avatar {
+            width: 320px;
+            height: 400px;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 2px solid var(--border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        @media (max-width: 900px) {
+            .hero-content {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(180deg, #1e293b 0%, #5c4033 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: var(--accent);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: background 0.2s ease, transform 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: #d6cac4;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: clamp(1.75rem, 5vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 3rem;
+        }
+
+        section h2 code {
+            background: var(--bg-tertiary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.875rem;
+            color: var(--accent);
+            font-family: monospace;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 8px;
+            transition: border-color 0.2s ease;
+        }
+
+        .skill-card:hover {
+            border-color: var(--accent);
+        }
+
+        .skill-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        .skill-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .skill-card .tags {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-card .tag {
+            font-size: 0.75rem;
+            padding: 0.35rem 0.75rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            color: var(--text-secondary);
+        }
+
+        /* Projects */
+        .project-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 3rem;
+        }
+
+        .project-card.featured {
+            border-color: var(--accent);
+            border-width: 1px;
+        }
+
+        .project-card.featured .project-header {
+            background: linear-gradient(135deg, rgba(139, 90, 43, 0.1), transparent);
+        }
+
+        .project-header {
+            padding: 2rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .project-header h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-header .meta {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .project-body {
+            padding: 2rem;
+        }
+
+        .project-body p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .project-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-stats .stat {
+            padding: 1rem;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .project-stats .stat-number {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .project-stats .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 0.25rem;
+            display: block;
+        }
+
+        /* Gallery */
+        .project-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .project-gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .project-gallery img:hover {
+            transform: scale(1.02);
+            border-color: var(--accent);
+        }
+
+        /* Team Photos */
+        .team-photos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .team-photos {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .team-photo-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .team-photo-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .team-photo-card img:hover {
+            transform: scale(1.02);
+        }
+
+        .team-photo-card .caption {
+            padding: 1rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        .contact-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .contact-info a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 1rem;
+            display: block;
+            margin-bottom: 1rem;
+            transition: color 0.2s ease;
+        }
+
+        .contact-info a:hover {
+            color: var(--text-primary);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 1rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--text-primary);
+            font-family: var(--font-stack);
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1,
+        .hero p,
+        .hero-buttons,
+        .hero-avatar,
+        .skill-card,
+        .project-card,
+        .team-photo-card {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .skill-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .skill-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .skill-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .skill-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        /* Three.js Background Canvas */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            filter: blur(10px);
+            opacity: 0.5;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <nav>
+        <div class="logo">TUANANH_</div>
+        <nav-links>
+            <a href="#skills">Kỹ năng</a>
+            <a href="#projects">Dự án</a>
+            <a href="#teams">Đội ngũ</a>
+            <a href="#contact">Liên hệ</a>
+        </nav-links>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <span class="hero-badge">Digital Marketer & AI Content Creator</span>
+                    <h1>Portfolio</h1>
+                    <p>
+                        Tôi là Dương Văn Tuấn Anh, chuyên phát triển chiến lược Digital Marketing và tự động hóa
+                        content. Đã góp phần phát triển hệ thống bản tin đạt 95K+ subscribers, vận hành các kênh truyền
+                        thông doanh nghiệp và áp dụng AI để tối ưu hiệu suất làm việc.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn">Xem Dự Án</a>
+                        <a href="#contact" class="btn btn-secondary">Liên hệ</a>
+                    </div>
+                </div>
+                <img src="Avatar.jpg" alt="Dương Văn Tuấn Anh" class="hero-avatar">
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2><code>01.</code> Năng lực cốt lõi</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Digital Marketing Strategy</h3>
+                    <p>Phát triển chiến lược marketing đa nền tảng. Quản lý các kênh truyền thông, xây dựng thương hiệu
+                        và thu hút traffic thực tế (organic growth) cho doanh nghiệp và dự án cộng đồng.</p>
+                    <div class="tags">
+                        <span class="tag">Strategy</span>
+                        <span class="tag">Growth</span>
+                        <span class="tag">Branding</span>
+                        <span class="tag">Analytics</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>SEO & Social Media</h3>
+                    <p>Tối ưu hóa SEO, tìm kiếm từ khóa ngách bằng Google Keyword Planner. Triển khai kế hoạch nội dung
+                        và phân phối trên đa nền tảng để kéo traffic hiệu quả.</p>
+                    <div class="tags">
+                        <span class="tag">SEO</span>
+                        <span class="tag">Social Media</span>
+                        <span class="tag">Content Strategy</span>
+                        <span class="tag">Traffic</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Content Creation & Copywriting</h3>
+                    <p>Sản xuất hàng trăm bài viết chuyên sâu về công nghệ và AI. Lên ý tưởng, kịch bản nội dung
+                        long-form cũng như short-video cho các kênh mạng xã hội (YouTube, TikTok, Facebook).</p>
+                    <div class="tags">
+                        <span class="tag">Long-form Content</span>
+                        <span class="tag">SEO</span>
+                        <span class="tag">Educational</span>
+                        <span class="tag">YouTube</span>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <h3>AI Tools & Workflow</h3>
+                    <p>Áp dụng mạnh mẽ công cụ AI và tự động hóa vào công việc (hơn 40 workflow trên n8n). Tối ưu hóa
+                        thời gian sản xuất, phân tích dữ liệu nhanh chóng và tăng cường sáng tạo nội dung.</p>
+                    <div class="tags">
+                        <span class="tag">n8n</span>
+                        <span class="tag">AI Workflows</span>
+                        <span class="tag">Automation</span>
+                        <span class="tag">Optimization</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2><code>02.</code> Dự án tiêu biểu</h2>
+
+            <!-- Project 1: AI Fire -->
+            <div class="project-card featured">
+                <div class="project-header">
+                    <div>
+                        <h3>AI Fire: Newsletter & Content Platform</h3>
+                        <div class="meta">Content Writer & Marketer | Nền tảng bản tin AI hàng đầu</div>
+                    </div>
+                    <a href="https://www.aifire.co/" target="_blank" class="btn btn-secondary">Xem trực tiếp</a>
+                </div>
+                <div class="project-body">
+                    <p>Tác giả nội dung và quản lý truyền thông cho AI Fire, bản tin về AI tools và công nghệ với lượng
+                        độc giả toàn cầu. Đã sản xuất 600+ bài viết, thiết lập nội dung gửi đi tiếp cận trực tiếp hàng
+                        chục ngàn người với tỷ lệ mở email rất ấn tượng, chủ yếu tập trung vào thị trường US.</p>
+                    <div class="project-stats">
+                        <div class="stat">
+                            <span class="stat-number">95.7K+</span>
+                            <span class="stat-label">Subscribers</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">14M+</span>
+                            <span class="stat-label">Emails Delivered</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">29.96%</span>
+                            <span class="stat-label">Open Rate</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">616+</span>
+                            <span class="stat-label">Bài viết</span>
+                        </div>
+                    </div>
+                    <div class="project-gallery">
+                        <img src="Ảnh Screnshoot các công việc cũ/AI Fire/beehiiv-rewind-slide-4.png"
+                            alt="Year in Review" onclick="openLightbox(this.src)">
+                        <img src="Ảnh Screnshoot các công việc cũ/AI Fire/Screenshot 2026-05-03 113521.png"
+                            alt="Analytics Dashboard" onclick="openLightbox(this.src)">
+                        <img src="Ảnh Screnshoot các công việc cũ/AI Fire/Screenshot 2026-04-24 104819.png"
+                            alt="Open Rate Stats" onclick="openLightbox(this.src)">
+                        <img src="Ảnh Screnshoot các công việc cũ/AI Fire/Screenshot 2026-04-24 105241.png"
+                            alt="Published Posts" onclick="openLightbox(this.src)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2: Forest Music Group -->
+            <div class="project-card">
+                <div class="project-header">
+                    <div>
+                        <h3>Forest Music Group: YouTube Channel</h3>
+                        <div class="meta">Content Manager | Phát triển Kênh Tự nhiên (Organic Growth)</div>
+                    </div>
+                    <a href="https://www.youtube.com/@Moonwaverelaxingmusic" target="_blank"
+                        class="btn btn-secondary">Xem trực tiếp</a>
+                </div>
+                <div class="project-body">
+                    <p>Quản lý kênh YouTube MoonWave Music chuyên về âm nhạc thư giãn. Điểm nổi bật là toàn bộ quá trình
+                        phát triển hoàn toàn dựa trên organic growth từ con số 0, không hề phụ thuộc hay được hỗ trợ bởi
+                        các mạng lưới YouTube (Network) lớn. Đã trực tiếp sản xuất các nội dung long-form (thường hơn 3
+                        giờ mỗi video), tối ưu hóa SEO YouTube bài bản và xây dựng nhận diện thương hiệu một cách nhất
+                        quán.</p>
+                    <div class="project-stats">
+                        <div class="stat">
+                            <span class="stat-number">266</span>
+                            <span class="stat-label">Videos xuất bản</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">890</span>
+                            <span class="stat-label">Subscribers tự nhiên</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">3+ Giờ</span>
+                            <span class="stat-label">Thời lượng/Video</span>
+                        </div>
+                    </div>
+                    <div class="project-gallery" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                        <img src="Ảnh Screnshoot các công việc cũ/Forest Music Group/Screenshot 2026-05-03 235308.png"
+                            alt="YouTube Channel Dashboard" onclick="openLightbox(this.src)">
+                        <img src="Ảnh Screnshoot các công việc cũ/Forest Music Group/Screenshot 2026-05-03 200507.png"
+                            alt="Analytics 1" onclick="openLightbox(this.src)">
+                        <img src="Ảnh Screnshoot các công việc cũ/Forest Music Group/Bảng phân tích thị trường.png"
+                            alt="Bảng phân tích thị trường" onclick="openLightbox(this.src)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3: HDG Corp -->
+            <div class="project-card">
+                <div class="project-header">
+                    <div>
+                        <h3>HDG Corporation</h3>
+                        <div class="meta">Digital Marketer | Corporate Branding</div>
+                    </div>
+                    <a href="https://rosslyn.vn/" target="_blank" class="btn btn-secondary">Xem trực tiếp</a>
+                </div>
+                <div class="project-body">
+                    <p>Hỗ trợ xây dựng brand đồ skincare và thẩm mỹ cho thương hiệu Rosslyn trong công ty. Cập nhật
+                        thông tin danh mục sản phẩm của công ty trên website Rosslyn.vn. Viết bài chuẩn SEO cho website
+                        Rosslyn.vn cũng như phân phối nội dung đến các nền tảng mạng xã hội khác.</p>
+                    <div class="project-gallery" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                        <img src="Ảnh Screnshoot các công việc cũ/HDG Corporation/Screenshot 2026-05-04 105239.png"
+                            alt="HDG Corporation Portal" onclick="openLightbox(this.src)">
+                        <img src="Ảnh Screnshoot các công việc cũ/HDG Corporation/Screenshot 2026-05-04 105316.png"
+                            alt="HDG Design" onclick="openLightbox(this.src)">
+                        <img src="Ảnh Screnshoot các công việc cũ/HDG Corporation/Screenshot 2026-05-04 105648.png"
+                            alt="HDG Content" onclick="openLightbox(this.src)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4: BnD Edu -->
+            <div class="project-card">
+                <div class="project-header">
+                    <div>
+                        <h3>BnD Edu: Nền tảng Giáo dục</h3>
+                        <div class="meta">Content Specialist | Xây dựng Tài liệu Đào tạo</div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <a href="https://www.tiktok.com/@huongnghieptsc" target="_blank" class="btn btn-secondary">Xem
+                            trực tiếp</a>
+                        <a href="https://vitanedu.com/contest/ve-dep-tuoi-xanh-1090" target="_blank"
+                            class="btn btn-secondary">Cuộc thi Vẻ đẹp tuổi xanh</a>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <p>Phát triển tài liệu đào tạo và nội dung giáo dục chuyên nghiệp. Xây dựng hệ thống documentation
+                        chuẩn hóa, mang lại chất lượng nội dung nhất quán cao cho các chương trình đào tạo của doanh
+                        nghiệp.</p>
+                    <div class="project-gallery" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                        <img src="Ảnh Screnshoot các công việc cũ/BnD Edu/Screenshot 2026-05-03 234720.png"
+                            alt="BnD Edu Documentation" onclick="openLightbox(this.src)">
+                        <img src="Ảnh Screnshoot các công việc cũ/BnD Edu/Screenshot 2026-05-03 235103.png"
+                            alt="BnD Edu Portal" onclick="openLightbox(this.src)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 5: n8n -->
+            <div class="project-card">
+                <div class="project-header">
+                    <div>
+                        <h3>AI Automation Suite</h3>
+                        <div class="meta">AI Workflow Builder | Tối ưu hóa Hiệu suất làm việc</div>
+                    </div>
+                    <a href="https://drive.google.com/drive/folders/1n85F9KLDf-4Y6nn6xwzCbcTGf9bvunNZ?usp=drive_link"
+                        target="_blank" class="btn btn-secondary">Xem trực tiếp</a>
+                </div>
+                <div class="project-body">
+                    <p>Ứng dụng công nghệ AI và tự động hóa vào thực tế, đã thiết kế và triển khai hơn 40 workflow AI
+                        trên nền tảng n8n hoạt động ổn định. Các hệ thống này giúp xử lý các công việc marketing, tạo ra
+                        content và tự động quản lý newsletter một cách trơn tru, tiết kiệm hàng chục giờ làm việc mỗi
+                        tuần.</p>
+                    <div class="project-stats">
+                        <div class="stat">
+                            <span class="stat-number">40+</span>
+                            <span class="stat-label">AI Workflows</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Tự động hóa tác vụ</span>
+                        </div>
+                    </div>
+                    <div class="project-gallery" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                        <img src="Ảnh Screnshoot các công việc cũ/AI Fire/Screenshot 2026-05-03 222933.png"
+                            alt="n8n Workflow Dashboard" onclick="openLightbox(this.src)">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="teams">
+            <h2><code>03.</code> Hình ảnh & Đội ngũ</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">Những kỷ niệm và những con người tuyệt vời tôi
+                đã có cơ hội làm việc cùng trên chặng đường vừa qua.</p>
+            <div class="team-photos">
+                <div class="team-photo-card">
+                    <img src="Ảnh AI Fire nhóm.jpg" alt="AI Fire Team" onclick="openLightbox(this.src)">
+                    <div class="caption">Đội ngũ AI Fire</div>
+                </div>
+                <div class="team-photo-card">
+                    <img src="Ảnh Forest Music Group nhóm.png" alt="Forest Music Group Team"
+                        onclick="openLightbox(this.src)">
+                    <div class="caption">Đội ngũ Forest Music Group</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2><code>04.</code> Liên hệ</h2>
+            <div class="contact-grid" style="grid-template-columns: 1fr; text-align: center;">
+                <div class="contact-info" style="max-width: 600px; margin: 0 auto;">
+                    <h3>Bạn cần một người đồng hành?</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.7;">
+                        Cảm ơn Quý đối tác đã dành thời gian xem qua hồ sơ năng lực của tôi. Hy vọng sự nhiệt huyết và
+                        kinh nghiệm thực chiến của tôi sẽ mang lại giá trị thiết thực cho đội ngũ của bạn.
+                    </p>
+
+                    <div class="contact-links" style="display: flex; flex-direction: column; align-items: center;">
+                        <h3>Thông tin trực tiếp</h3>
+                        <a href="mailto:tuananhmax.work@gmail.com">tuananhmax.work@gmail.com</a>
+                        <a href="https://www.linkedin.com/in/duong-van-tuan-anh" target="_blank">LinkedIn Profile</a>
+                        <a href="CV Digital Marketing.pdf" download>Tải xuống CV (PDF)</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2024 Dương Văn Tuấn Anh | Digital Marketer Portfolio</p>
+    </footer>
+
+    <!-- Lightbox Element -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" alt="Full size image">
+    </div>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('nav nav-links a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Lightbox functions
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').classList.add('active');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        // Add parallax effect to hero
+        window.addEventListener('scroll', () => {
+            const hero = document.querySelector('.hero');
+            const scrolled = window.pageYOffset;
+            hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+            hero.style.opacity = 1 - (scrolled / 600);
+        });
+    </script>
+
+    <!-- Three.js Background -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module">
+        import * as THREE from 'three';
+
+        // --- Simplex Noise (compact implementation) ---
+        const F3 = 1/3, G3 = 1/6;
+        const grad3 = [[1,1,0],[-1,1,0],[1,-1,0],[-1,-1,0],[1,0,1],[-1,0,1],[1,0,-1],[-1,0,-1],[0,1,1],[0,-1,1],[0,1,-1],[0,-1,-1]];
+        const p = [151,160,137,91,90,15,131,13,201,95,96,53,194,233,7,225,140,36,103,30,69,142,8,99,37,240,21,10,23,190,6,148,247,120,234,75,0,26,197,62,94,252,219,203,117,35,11,32,57,177,33,88,237,149,56,87,174,20,125,136,171,168,68,175,74,165,71,134,139,48,27,166,77,146,158,231,83,111,229,122,60,211,133,230,220,105,92,41,55,46,245,40,244,102,143,54,65,25,63,161,1,216,80,73,209,76,132,187,208,89,18,169,200,196,135,130,116,188,159,86,164,100,109,198,173,186,3,64,52,217,226,250,124,123,5,202,38,147,118,126,255,82,85,212,207,206,59,227,47,16,58,17,182,189,28,42,223,183,170,213,119,248,152,2,44,154,163,70,221,153,101,155,167,43,172,9,129,22,39,253,19,98,108,110,79,113,224,232,178,185,112,104,218,246,97,228,251,34,242,193,238,210,144,12,191,179,162,241,81,51,145,235,249,14,239,107,49,192,214,31,181,199,106,157,184,84,204,176,115,121,50,45,127,4,150,254,138,236,205,93,222,114,67,29,24,72,243,141,128,195,78,66,215,61,156,180];
+        const perm = new Array(512), permMod12 = new Array(512);
+        for (let i = 0; i < 512; i++) { perm[i] = p[i & 255]; permMod12[i] = perm[i] % 12; }
+
+        function simplex3(x, y, z) {
+            const s = (x + y + z) * F3;
+            const i = Math.floor(x + s), j = Math.floor(y + s), k = Math.floor(z + s);
+            const t = (i + j + k) * G3;
+            const X0 = i - t, Y0 = j - t, Z0 = k - t;
+            const x0 = x - X0, y0 = y - Y0, z0 = z - Z0;
+            let i1, j1, k1, i2, j2, k2;
+            if (x0 >= y0) { if (y0 >= z0) { i1=1;j1=0;k1=0;i2=1;j2=1;k2=0; } else if (x0 >= z0) { i1=1;j1=0;k1=0;i2=1;j2=0;k2=1; } else { i1=0;j1=0;k1=1;i2=1;j2=0;k2=1; } }
+            else { if (y0 < z0) { i1=0;j1=0;k1=1;i2=0;j2=1;k2=1; } else if (x0 < z0) { i1=0;j1=1;k1=0;i2=0;j2=1;k2=1; } else { i1=0;j1=1;k1=0;i2=1;j2=1;k2=0; } }
+            const x1=x0-i1+G3, y1=y0-j1+G3, z1=z0-k1+G3;
+            const x2=x0-i2+2*G3, y2=y0-j2+2*G3, z2=z0-k2+2*G3;
+            const x3=x0-1+3*G3, y3=y0-1+3*G3, z3=z0-1+3*G3;
+            const ii=i&255, jj=j&255, kk=k&255;
+            let n0=0, n1=0, n2=0, n3=0;
+            let t0=0.6-x0*x0-y0*y0-z0*z0; if(t0>0){t0*=t0;const gi=permMod12[ii+perm[jj+perm[kk]]];n0=t0*t0*(grad3[gi][0]*x0+grad3[gi][1]*y0+grad3[gi][2]*z0);}
+            let t1=0.6-x1*x1-y1*y1-z1*z1; if(t1>0){t1*=t1;const gi=permMod12[ii+i1+perm[jj+j1+perm[kk+k1]]];n1=t1*t1*(grad3[gi][0]*x1+grad3[gi][1]*y1+grad3[gi][2]*z1);}
+            let t2=0.6-x2*x2-y2*y2-z2*z2; if(t2>0){t2*=t2;const gi=permMod12[ii+i2+perm[jj+j2+perm[kk+k2]]];n2=t2*t2*(grad3[gi][0]*x2+grad3[gi][1]*y2+grad3[gi][2]*z2);}
+            let t3=0.6-x3*x3-y3*y3-z3*z3; if(t3>0){t3*=t3;const gi=permMod12[ii+1+perm[jj+1+perm[kk+1]]];n3=t3*t3*(grad3[gi][0]*x3+grad3[gi][1]*y3+grad3[gi][2]*z3);}
+            return 32*(n0+n1+n2+n3);
+        }
+
+        // --- Scene Setup ---
+        const canvas = document.getElementById('bg-canvas');
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.2;
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0xf3f0ea, 0.06);
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 8, 12);
+        camera.lookAt(0, 0, 0);
+
+        // --- Lighting ---
+        const ambientLight = new THREE.AmbientLight(0xf3f0ea, 0.6);
+        scene.add(ambientLight);
+
+        const dirLight = new THREE.DirectionalLight(0xffeedd, 1.5);
+        dirLight.position.set(5, 10, 7);
+        scene.add(dirLight);
+
+        const warmLight = new THREE.PointLight(0xbd8e5e, 2, 30);
+        warmLight.position.set(-4, 5, -3);
+        scene.add(warmLight);
+
+        const accentLight = new THREE.PointLight(0x8b5a2b, 1.5, 25);
+        accentLight.position.set(5, 3, 5);
+        scene.add(accentLight);
+
+        // --- Geometry ---
+        const segments = 128;
+        const geometry = new THREE.PlaneGeometry(30, 30, segments, segments);
+        geometry.rotateX(-Math.PI / 2);
+        const basePositions = geometry.attributes.position.array.slice();
+
+        // --- Material (warm theme colors) ---
+        const material = new THREE.MeshStandardMaterial({
+            color: 0xd6cac4,
+            roughness: 0.35,
+            metalness: 0.15,
+            flatShading: false,
+            side: THREE.DoubleSide,
+        });
+
+        // Custom vertex colors for warm gradient
+        const colors = new Float32Array(geometry.attributes.position.count * 3);
+        const color1 = new THREE.Color(0x8b5a2b); // accent brown
+        const color2 = new THREE.Color(0xd6cac4); // light warm
+        const color3 = new THREE.Color(0xbd8e5e); // mid brown
+        const posAttr = geometry.attributes.position;
+        for (let i = 0; i < posAttr.count; i++) {
+            const x = posAttr.getX(i);
+            const z = posAttr.getZ(i);
+            const dist = Math.sqrt(x * x + z * z) / 15;
+            const mixColor = new THREE.Color();
+            if (dist < 0.5) {
+                mixColor.lerpColors(color1, color3, dist * 2);
+            } else {
+                mixColor.lerpColors(color3, color2, (dist - 0.5) * 2);
+            }
+            colors[i * 3] = mixColor.r;
+            colors[i * 3 + 1] = mixColor.g;
+            colors[i * 3 + 2] = mixColor.b;
+        }
+        geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        material.vertexColors = true;
+
+        const mesh = new THREE.Mesh(geometry, material);
+        scene.add(mesh);
+
+        // --- Animation ---
+        const clock = new THREE.Clock();
+        let angleOffset = 0;
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const elapsed = clock.getElapsedTime();
+            const positions = geometry.attributes.position.array;
+            const noiseScale = 0.12;
+            const heightScale = 1.4;
+            const speed = 0.08;
+
+            for (let i = 0; i < positions.length; i += 3) {
+                const bx = basePositions[i];
+                const bz = basePositions[i + 2];
+                const n = simplex3(bx * noiseScale + elapsed * speed, bz * noiseScale + elapsed * speed * 0.7, elapsed * 0.15);
+                const n2 = simplex3(bx * noiseScale * 2.5 + elapsed * speed * 0.5, bz * noiseScale * 2.5, elapsed * 0.1) * 0.3;
+                positions[i + 1] = (n + n2) * heightScale;
+            }
+            geometry.attributes.position.needsUpdate = true;
+            geometry.computeVertexNormals();
+
+            // Slow camera orbit
+            angleOffset += 0.0003;
+            camera.position.x = Math.sin(angleOffset) * 14;
+            camera.position.z = Math.cos(angleOffset) * 14;
+            camera.position.y = 7 + Math.sin(elapsed * 0.06) * 0.5;
+            camera.lookAt(0, 0, 0);
+
+            // Subtle light movement
+            warmLight.position.x = Math.sin(elapsed * 0.1) * 6;
+            warmLight.position.z = Math.cos(elapsed * 0.1) * 6;
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        // --- Resize ---
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+
+</html>
